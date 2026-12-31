@@ -1,0 +1,6 @@
+{
+  "name": "New Year 2027 · Wishes from Pradushan",
+  "description": "An interactive, GitHub Pages-ready New Year 2027 greeting where your name forms out of starlight and fireworks, with hidden Easter eggs and warm wishes from Pradushan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
