@@ -381,8 +381,8 @@ export default function StarlightCanvas({
     const paletteSprites = PALETTE.map((hex) => createDotSprite(hex, 16));
     const creatorSprites = CREATOR_PALETTE.map((hex) => createDotSprite(hex, 16));
 
-    let width = window.innerWidth;
-    let height = window.innerHeight;
+    let width = Math.max(1, window.innerWidth);
+    let height = Math.max(1, window.innerHeight);
     let dpr = Math.min(window.devicePixelRatio || 1, isLowEnd ? 1.25 : 1.75);
 
     const skyCanvas = document.createElement('canvas');
@@ -493,8 +493,8 @@ export default function StarlightCanvas({
     };
 
     const applyResize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = Math.max(1, window.innerWidth);
+      height = Math.max(1, window.innerHeight);
       dpr = Math.min(window.devicePixelRatio || 1, isLowEnd ? 1.25 : 1.75);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);

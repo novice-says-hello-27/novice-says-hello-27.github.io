@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "master"]
   workflow_dispatch:
 
 permissions:
@@ -26,16 +26,31 @@ jobs:
         with:
           node-version: 22
 
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then
             npm ci
           else
-            npm install
+            npm install --no-audit --no-fund
           fi
 
       - name: Build static site
+        env:
+          GITHUB_PAGES_BASE: ${{ steps.pages.outputs.base_path || '/' }}
         run: npm run build
+
+      - name: Prepare GitHub Pages artifacts
+        run: |
+          if grep -q '/src/main.tsx' dist/index.html; then
+            echo "Build failed: dist/index.html still references /src/main.tsx" >&2
+            exit 1
+          fi
+          touch dist/.nojekyll
+          cp dist/index.html dist/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
